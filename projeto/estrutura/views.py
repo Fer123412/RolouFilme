@@ -145,23 +145,35 @@ def filmes(request):
         lista = lista.filter(ano=int(ano))
 
     ordens = {
-        "titulo": "Título",
-        "ano": "Ano",
-        "-ano": "antigos",
-        "antigos": "ano"
+        "titulo": "titulo",   # A-Z
+        "-ano": "-ano",       # mais recentes
+        "ano": "ano",         # mais antigos
     }
+    lista = lista.order_by(ordens.get(ordem, "titulo"), "titulo")
 
-    lista = lista.order_by(ordens.get(ordem, "titulo"))
-
-    paginator = Paginator(lista, 12)
+    paginator = Paginator(lista, 12)  # 4 colunas x 3 linhas
     page_obj = paginator.get_page(request.GET.get("page"))
+    page_range = list(
+        paginator.get_elided_page_range(page_obj.number, on_each_side=1, on_ends=1)
+    )
 
-    anos = Movie.objects.values_list("ano", flat=True).distinct().order_by("-ano")
+    # mantém os filtros ao trocar de página
+    params = request.GET.copy()
+    params.pop("page", None)
 
-    return render(
-        request, "lista_filmes.html", {
-            "page_obj": page_obj,
-            "anos": anos,
-            "ordens": ordens,
-            "querystring": params.urlencode(),
-        })
+    anos = (
+        Movie.objects.exclude(ano=0)
+        .values_list("ano", flat=True)
+        .distinct()
+        .order_by("-ano")
+    )
+
+    return render(request, "lista_filmes.html", {
+        "page_obj": page_obj,
+        "page_range": page_range,
+        "anos": anos,
+        "q": q,
+        "ano": ano,
+        "ordem": ordem,
+        "querystring": params.urlencode(),
+    })

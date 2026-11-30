@@ -1,12 +1,20 @@
-.filmes-header {
+.filmes_header {
   color: white;
   text-align: center;
   padding: 8vh 5vw 3vh;
 }
 
-.filmes-header h1 {
+.filmes_header h1 {
   font-family: "Bebas Neue", sans-serif;
   font-weight: 400;
+  font-size: 32px;
+}
+
+.filmes_header hr {
+  border: 0;
+  border-top: 1px solid #aaa;
+  width: 50%;
+  margin: 10px auto 20px;
 }
 
 .filtros {
@@ -15,7 +23,6 @@
   justify-content: center;
   align-items: center;
   gap: 12px;
-  margin-top: 20px;
 }
 
 .filtros input,
@@ -28,11 +35,8 @@
   font-family: "Poppins", sans-serif;
 }
 
-.limpar {
-  font-size: 14px;
-}
-
-.grade-filmes {
+/* GRADE: 4 colunas x 3 linhas */
+.grade_filmes {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 24px;
@@ -41,23 +45,28 @@
   padding: 20px;
 }
 
-.card-filme img,
-.sem-poster {
+.card_filme,
+.sem_poster {
   width: 100%;
   aspect-ratio: 2 / 3;
   object-fit: cover;
   border-radius: 4px;
-  box-shadow: 5px 5px 0 #ff0000;
   transition: transform 0.3s;
   display: block;
 }
 
-.card-filme:hover img {
-  transform: translateY(-6px);
+.card_filme:hover {
+  color: aliceblue;
   animation: none;
+  transform: translateX(-10px);
 }
 
-.sem-poster {
+.card_filme:hover img {
+  transition: 0.3s;
+  box-shadow: 7px 7px 1px red;
+}
+
+.sem_poster {
   background: #2c2c2c;
   color: white;
   display: flex;
@@ -74,11 +83,14 @@
   text-align: center;
 }
 
+/* PAGINAÇÃO */
 .paginacao {
   display: flex;
   justify-content: center;
+  align-items: center;
   gap: 10px;
   padding: 20px 0 40px;
+  color: #aaa;
 }
 
 .paginacao a,
@@ -86,6 +98,7 @@
   font-size: 14px;
   padding: 4px 10px;
   border-radius: 4px;
+  animation: none;
 }
 
 .paginacao .atual {
@@ -93,9 +106,19 @@
   color: white;
 }
 
-/* Mobile */
+/* MOBILE: carrossel horizontal */
 @media (max-width: 700px) {
-  .grade-filmes {
-    grid-template-columns: repeat(2, 1fr);
+  .grade_filmes {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 20px;
+    max-width: none;
+    padding: 20px 20vw;
+  }
+
+  .card_filme {
+    flex: 0 0 60%;
+    scroll-snap-align: center;
   }
 }

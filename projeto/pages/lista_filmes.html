@@ -2,60 +2,62 @@
 <link rel="stylesheet" href="{% static 'styles/styleslistafilmes.css' %}" />
 
 <section class="filmes_header">
-    <h1>Filmes</h1>
-    <hr />
+  <h1>Filmes</h1>
+  <hr />
 
-    <form method="get" class="filtros">
-        <input type="text" name="q" value="{{ q }}" placeholder="Pesquisar por título..." />
+  <form method="get" class="filtros">
+    <input type="text" name="q" value="{{ q }}" placeholder="Pesquisar por título..." />
 
-        <select name="ano">
-            <option value="">Todos os anos</option>
-            {% for a in anos %}
-                <option value="{{ a }}" {% if ano == a|stringformat:"s" %}selected{% endif%}>{{ a }}</option>
-            {% endfor %}
-        </select>
+    <select name="ano">
+      <option value="">Todos os anos</option>
+      {% for a in anos %}
+      <option value="{{ a }}" {% if ano == a|stringformat:"s" %}selected{% endif %}>{{ a }}</option>
+      {% endfor %}
+    </select>
 
-        <select name="ordem">
-            <option value="titulo" {% if ordem == "titulo" %}selected{% endif %}>A-Z</option>
-            <option value="-titulo" {% if ordem == "recentes" %}selected{% endif %}>Mais recentes</option>
-            <option value="ano" {% if ordem == "antigos" %}selected{% endif %}>Mais antigos</option>
-        </select>
+    <select name="ordem">
+      <option value="titulo" {% if ordem == "titulo" %}selected{% endif %}>A-Z</option>
+      <option value="-ano" {% if ordem == "-ano" %}selected{% endif %}>Mais recentes</option>
+      <option value="ano" {% if ordem == "ano" %}selected{% endif %}>Mais antigos</option>
+    </select>
 
-        <button type="submit" class="botao_sair">Filtrar</button>
-        <a href="{% url 'filmes' %}" class="botao_sair">Limpar</a> 
-    </form>
+    <button type="submit" class="botao_sair">Filtrar</button>
+    <a href="{% url 'filmes' %}" class="botao_sair">Limpar</a>
+  </form>
 </section>
 
 <div class="grade_filmes">
-    {% for filme in page_obj %}
-    <a href="#" class="card_filme" title="{{ filme.titulo }} ({{ filme.ano }})">
-        {% if filme.poster_url %}
-            <img src="{{ filme.poster_url }}" alt="{{ filme.titulo }}"/>
-        {% else %}
-            <div class="sem_poster">{{ filme.titulo }}</div>
-        {% endif %}
-    </a>
-    {% empty %}
-        <p class="vazio">Nenhum filme encontrado.</p>
-    {% endfor %}
+  {% for filme in page_obj %}
+  <a href="{% url 'filme_detalhe' filme.id %}" class="card_filme" title="{{ filme.titulo }} ({{ filme.ano }})">
+    {% if filme.poster_url %}
+    <img src="{{ filme.poster_url }}" alt="{{ filme.titulo }}" />
+    {% else %}
+    <div class="sem_poster">{{ filme.titulo }}</div>
+    {% endif %}
+  </a>
+  {% empty %}
+  <p class="vazio">Nenhum filme encontrado.</p>
+  {% endfor %}
 </div>
 
 {% if page_obj.paginator.num_pages > 1 %}
 <div class="paginacao">
-    {% if page_obj.has_previous %}
-        <a href="?{% if querystring %}{{ querystring }}&{% endif %}pages={{ page_obj.previous_page_number }}">'</a>
+  {% if page_obj.has_previous %}
+  <a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.previous_page_number }}">‹</a>
+  {% endif %}
+
+  {% for n in page_range %}
+    {% if n == page_obj.number %}
+      <span class="atual">{{ n }}</span>
+    {% elif n == "…" %}
+      <span class="reticencias">…</span>
+    {% else %}
+      <a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ n }}">{{ n }}</a>
     {% endif %}
+  {% endfor %}
 
-    {% for n in page_obj.paginator.page_range %}
-        {% if n == page_obj.number %}
-            <span class="atual">{{ n }}</span>
-        {% else %}
-            <a href="?{% if querystring %}{{ querystring }}&{% endif %}pages={{ n }}">{{ n }}</a>
-        {% endif %}
-    {% endfor %}
-
-    {% if page_obj.has_next %}
-        <a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.next_page_number }}">›</a>
+  {% if page_obj.has_next %}
+  <a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.next_page_number }}">›</a>
   {% endif %}
 </div>
 {% endif %}
