@@ -1,3 +1,9 @@
+.titulo_pagina {
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 400;
+  font-size: 42px;
+}
+
 .filmes_header {
   color: white;
   text-align: center;
@@ -35,6 +41,10 @@
   font-family: "Poppins", sans-serif;
 }
 
+.filtros a:hover {
+  animation: none;
+}
+
 /* GRADE: 4 colunas x 3 linhas */
 .grade_filmes {
   display: grid;
@@ -45,14 +55,21 @@
   padding: 20px;
 }
 
-.card_filme,
-.sem_poster {
-  width: 100%;
+.card_filme {
+  display: block;
   aspect-ratio: 2 / 3;
-  object-fit: cover;
   border-radius: 4px;
   transition: transform 0.3s;
+}
+
+.card_filme img,
+.sem_poster {
   display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+  transition: box-shadow 0.3s;
 }
 
 .card_filme:hover {
@@ -61,8 +78,8 @@
   transform: translateX(-10px);
 }
 
-.card_filme:hover img {
-  transition: 0.3s;
+.card_filme:hover img,
+.card_filme:hover .sem_poster {
   box-shadow: 7px 7px 1px red;
 }
 

@@ -10,6 +10,11 @@ from .forms import ReviewForm, ComentarioForm
 from .tmdb import completar_detalhes
 from django.core.paginator import Paginator
 
+import hashlib
+from django.core.cache import cache
+from django.db.models import Avg, Q
+from .tmdb import completar_detalhes, buscar_e_salvar
+
 User = get_user_model()
 
 def home(request):
@@ -140,7 +145,8 @@ def filmes(request):
     ordem = request.GET.get("ordem", "titulo")
 
     if q:
-        lista = lista.filter(titulo__icontains=q)
+        ids_tmdb = _buscar_no_tmdb(q)
+        lista = lista.filter(Q(titulo__icontains=q) | Q(tmdb_id__in=ids_tmdb))
     if ano.isdigit():
         lista = lista.filter(ano=int(ano))
 
@@ -177,3 +183,17 @@ def filmes(request):
         "ordem": ordem,
         "querystring": params.urlencode(),
     })
+
+def _buscar_no_tmdb(q):
+    """
+    Busca no TMBD (com cache de 1H) e devolve os tmdb_id encontrados. 
+    """
+    chave = "tmdb_busca" + hashlib.md5(q.lower().encode()).hexdigest()
+    ids = cache.get(chave)
+    if ids is None:
+        try:
+            ids = [m.tmdb_id for m in buscar_e_salvar(q)]
+            cache.set(chave, ids, 60 * 60)
+        except Exception:
+            ids = []
+    return ids

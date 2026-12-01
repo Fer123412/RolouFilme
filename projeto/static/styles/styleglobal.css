@@ -64,6 +64,65 @@ a:hover {
   animation: pulse 1s infinite;
 }
 
+.busca_nav {
+  display: flex;
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  padding: 2px 10px;
+  transition: border-color 0.3s;
+}
+
+.busca_nav:hover,
+.busca_nav:focus-within {
+  border-color: #ff0000;
+}
+
+.busca_nav:hover .busca_input,
+.busca_input:focus {
+  width: 180px;
+  opacity: 1;
+  padding: 4px 8px;
+}
+
+.busca_input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  width: 0;
+  opacity: 0;
+  transition:
+    width 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.busca_nav:hover .busca_input,
+.busca_input:focus {
+  width: 180px;
+  opacity: 1;
+  padding: 4px 8px;
+}
+
+.busca_botao {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.busca_botao img {
+  width: 42px;
+}
+
+.busca_botao:hover img {
+  transform: scale(1.1);
+  transition: transform 0.2s;
+}
+
 @keyframes pulse {
   0% {
     transform: scale(1);

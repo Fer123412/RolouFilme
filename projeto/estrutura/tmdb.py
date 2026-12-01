@@ -35,7 +35,7 @@ def sincronizar_populares():
             },
         )
         filmes.append(movie)
-    return filmes
+    return [_salvar(item) for item in _get("/movie/popular")["results"]]
 
 def completar_detalhes(movie):
     """
@@ -45,7 +45,7 @@ def completar_detalhes(movie):
     if movie.diretor and movie.duracao:
         return movie
 
-    d = _get(f"/movie/{movie.tmbd_id}", append_to_response="credits")
+    d = _get(f"/movie/{movie.tmdb_id}", append_to_response="credits")
     diretor = next(
         (p["name"] for p in d["credits"]["crew"] if p["job"] == "Director"), ""
     )
@@ -54,3 +54,23 @@ def completar_detalhes(movie):
     movie.duracao = d.get("runtime")
     movie.save()
     return movie
+
+def _salvar(item):
+    movie, _ = Movie.objects.update_or_create(
+        tmdb_id = item["id"],
+        defaults = {
+            "titulo": item["title"][:200],
+            "ano": _ano(item.get("release_date")),
+            "sinopse": item.get("overview") or "Sem sinopse disponivel.",
+            "poster_url": IMG + item["poster_path"] if item.get("poster_path") else None,
+        },
+    )
+    return movie
+
+def buscar_e_salvar(query):
+    """
+    Busca no TMDB por titulo e salva os resultados no banco local.
+    """
+
+    data = _get("/search/movie", query=query, include_adult="false")
+    return [_salvar(item) for item in data["results"]]

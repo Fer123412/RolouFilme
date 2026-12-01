@@ -29,13 +29,22 @@
       </div>
 
       <div class="nav_direita">
-        <a href="" class="pesquisa_nav">
-          <img
-            src="{% static 'midia/Search.png'%}"
-            alt="pesquisa"
-            class="pesquisa"
+        <form action="{% url 'filmes' %}" method="get" class="busca_nav">
+          <input
+            type="text"
+            name="q"
+            placeholder="Pesquisar..."
+            autocomplete="off"
+            class="busca_input"
           />
-        </a>
+          <button type="submit" class="busca_botao" aria-label="Pesquisar">
+            <img
+              src="{% static 'midia/Search.png'%}"
+              alt="pesquisa"
+              class="pesquisa"
+            />
+          </button>
+        </form>
 
         {% if user.is_authenticated %}
         <a
