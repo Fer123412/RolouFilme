@@ -20,5 +20,7 @@ urlpatterns = [
 
     path("perfil/<str:username>", views.perfil, name="perfil"),
 
-    path("filmes/", views.filmes, name="filmes")
+    path("filmes/", views.filmes, name="filmes"),
+
+    path("comentarios/", views.comentarios, name="comentarios")
 ]

@@ -15,6 +15,9 @@ from django.core.cache import cache
 from django.db.models import Avg, Q
 from .tmdb import completar_detalhes, buscar_e_salvar
 
+#comentarios
+from django.db.models import Count
+
 User = get_user_model()
 
 def home(request):
@@ -197,3 +200,17 @@ def _buscar_no_tmdb(q):
         except Exception:
             ids = []
     return ids
+
+def comentarios(request):
+    lista = (
+        Comentario.objects
+        .filter(parent_comentario__isnull=True, movie__isnull=False)
+        .select_related("user", "movie")
+        .annotate(total_curtidas=Count("curtidas"))
+        .order_by("-criado_em")
+        )
+
+    paginator = Paginator(lista, 10)
+    page_obj = paginator.get_page(request.GET.get("page"))
+
+    return render(request, "comentarios.html", {"page_obj": page_obj})

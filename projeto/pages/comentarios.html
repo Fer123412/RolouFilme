@@ -1,0 +1,10 @@
+{% extends "base.html" %} {% load static %} {% block content %}
+<link rel="stylesheet" href="{% static 'css/comentarios.css' %}" />
+
+<section class="pag_comentarios">
+  <h1>Comentários</h1>
+
+  {% for c in page_obj %}
+  <article class="card_comentario"></article>
+</section>
+{% endblock %}
