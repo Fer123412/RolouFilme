@@ -23,19 +23,8 @@ def _ano(data):
 def sincronizar_populares():
     """Sincroniza os filmes populares do TMDB com o banco de dados local.
     """
-    filmes = []
-    for item in _get("/movie/popular")["results"]:
-        movie, _= Movie.objects.update_or_create(
-            tmdb_id = item["id"],
-            defaults = {
-                "titulo": item["title"],
-                "ano": _ano(item.get("release_date")),
-                "sinopse": item.get("overview") or "Sem sinopse disponivel.",
-                "poster_url": IMG + item["poster_path"] if item.get("poster_path") else None,
-            },
-        )
-        filmes.append(movie)
-    return [_salvar(item) for item in _get("/movie/popular")["results"]]
+    resultados = _get("/movie/popular")["results"]
+    return [_salvar(item) for item in resultados]
 
 def completar_detalhes(movie):
     """

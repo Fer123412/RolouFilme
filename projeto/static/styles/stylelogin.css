@@ -12,14 +12,16 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 100vh;
+  min-height: 100vh; /* fallback */
+  min-height: 100dvh; /* considera a barra do navegador no celular */
+  padding: 20px; /* a caixa nunca encosta nas bordas */
   color: white;
 }
 
 .login-title {
   font-family: "Bebas Neue", sans-serif;
   font-weight: 400;
-  font-style: normal;
+  font-size: clamp(2rem, 8vw, 3rem); /* título escala */
 }
 
 .login-form {
@@ -31,17 +33,16 @@ body {
 }
 
 .login-box {
-  width: 350px;
+  width: 100%;
+  max-width: 420px; /* limite em telas grandes */
+  padding: clamp(20px, 5vw, 40px); /* padding cresce/diminui com a tela */
   background: fixed linear-gradient(#ff7d7d64, #3a0606);
-  padding: 40px;
   border-radius: 10px;
   border: 1px solid #ff0000;
   display: flex;
-  justify-content: center;
   flex-direction: column;
-  align-content: center;
+  justify-content: center;
   gap: 20px;
-
   box-shadow: 0px 0px 20px #ff00008c;
 }
 
@@ -57,17 +58,22 @@ label {
 }
 
 input {
+  width: 100%;
   padding: 10px;
+  font-size: 16px; /* evita zoom automático no iPhone ao focar */
+  color: white; /* texto digitado visível no fundo escuro */
   border: 1px solid #ff5656;
   border-radius: 6px;
   background: transparent;
 }
 
 button {
+  min-width: 140px;
   width: 50%;
   font-family: "Bebas Neue", sans-serif;
+  font-size: 18px;
   margin-top: 30px;
-  padding: 3px 10px;
+  padding: 8px 10px; /* área de toque maior */
   background-color: transparent;
   color: #ff0000;
   border: 2px solid #ff0000;
@@ -75,7 +81,6 @@ button {
   cursor: pointer;
   align-self: center;
 }
-
 button:hover {
   background-color: #ff0000;
   color: white;
@@ -93,6 +98,62 @@ button:hover {
   }
 }
 
+.form-errors,
+.error {
+  font-size: 13px;
+  color: #ff8a8a;
+  word-break: break-word;
+}
+
+.form-errors ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 6px;
+}
+
 .login-box {
   animation: entrada 0.8s ease-out;
+}
+
+/* Celulares */
+@media (max-width: 480px) {
+  .login-container {
+    padding: 12px;
+  }
+
+  .login-box {
+    gap: 14px;
+  }
+
+  button {
+    width: 100%; /* botão ocupa toda a largura, mais fácil de tocar */
+    margin-top: 20px;
+  }
+}
+
+/* Telas baixas (celular deitado, janelas pequenas) */
+@media (max-height: 600px) {
+  .login-container {
+    justify-content: flex-start; /* começa do topo, permite rolar */
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .login-box {
+    gap: 10px;
+  }
+}
+
+/* Telas muito grandes */
+@media (min-width: 1600px) {
+  .login-box {
+    max-width: 480px;
+  }
+}
+
+/* Respeita quem desativa animações no sistema */
+@media (prefers-reduced-motion: reduce) {
+  .login-box {
+    animation: none;
+  }
 }

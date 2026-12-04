@@ -107,7 +107,8 @@ def comentar_filme(request, movie_id):
                 parent = get_object_or_404(Comentario, id=parent_id, movie=movie)
                 c.parent_comentario = parent.parent_comentario or parent
             c.save()
-        return _voltar_aos_comentarios(movie_id)
+
+    return _voltar_aos_comentarios(movie_id)
 
 @login_required
 def curtir_comentario(request, comentario_id):
@@ -116,7 +117,9 @@ def curtir_comentario(request, comentario_id):
         curtida, criada = Curtir.objects.get_or_create(user=request.user, comentario=comentario)
         if not criada:
             curtida.delete()
-    return _voltar_aos_comentarios(comentario.movie_id)
+
+    movie_id = comentario.movie_id or comentario.review.movie_id
+    return _voltar_aos_comentarios(movie_id)
 
 
 def cadastro(request):
