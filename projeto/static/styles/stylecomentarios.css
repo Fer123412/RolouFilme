@@ -1,0 +1,68 @@
+.pagina_comentarios {
+  padding: 5vh 10vw;
+  color: white;
+}
+.titulo_pagina {
+  font-size: 32px;
+  margin-bottom: 24px;
+}
+
+.card_comentario {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  background: #000;
+  border: 1px solid #ff0000;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #ff00004d;
+}
+
+.card_comentario .avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+.card_corpo {
+  flex: 1;
+}
+.card_usuario {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 18px;
+  display: block;
+}
+
+.card_filme_nome {
+  font-size: 11px;
+  color: #aaa;
+  display: block;
+}
+
+.card_usuario:hover,
+.card_filme_nome:hover {
+  animation: none;
+}
+
+.card_corpo p {
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.card_botao {
+  font-size: 11px;
+  color: #ff0000;
+  border: 1px solid #ff0000;
+  padding: 2px 10px;
+  border-radius: 10px;
+}
+
+/* mobile: botão desce para baixo do texto */
+@media (max-width: 700px) {
+  .card_comentario {
+    flex-wrap: wrap;
+  }
+  .card_botao {
+    display: none;
+  } /* no protótipo mobile ele some */
+}

@@ -1,10 +1,57 @@
-{% extends "base.html" %} {% load static %} {% block content %}
-<link rel="stylesheet" href="{% static 'css/comentarios.css' %}" />
+{% extends 'base.html' %} {% load static %} {% block content %}
+<link rel="stylesheet" href="{% static 'styles/stylecomentarios.css' %}" />
 
-<section class="pag_comentarios">
-  <h1>Comentários</h1>
+<section class="pagina_comentarios">
+  <h1 class="titulo_pagina">Comentarios</h1>
 
   {% for c in page_obj %}
-  <article class="card_comentario"></article>
+  <article class="card_comentario">
+    <img
+      src="{% static 'midia/User_vermelho.png' %}"
+      alt="avatar"
+      class="avatar"
+    />
+
+    <div class="card_corpo">
+      <a href="{% url 'perfil' c.user.username %}" class="card_usuario"
+        >{{ c.user.username|upper }}</a
+      >
+      <a href="{% url 'filme_detalhe' c.movie.id %}" class="card_filme_nome"
+        >Filme: {{ c.movie.titulo }}</a
+      >
+      <p>{{ c.texto_comentario|truncatechars:200 }}</p>
+    </div>
+
+    <a
+      href="{% url 'filme_detalhe' c.movie.id %}#comentario-{{ c.id }}"
+      class="card_botao"
+      >Ver mais</a
+    >
+  </article>
+  {% empty %}
+  <p class="aviso">Ainda não há comentários.</p>
+  {% endfor %} {% if page_obj.paginator.num_pages > 1 %}
+  <div class="paginacao">
+    {% if page_obj.has_previous %}
+    <a
+      href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.previous_page_number }}"
+      >‹</a
+    >
+    {% endif %} {% for n in page_range %} {% if n == page_obj.number %}
+    <span class="atual">{{ n }}</span>
+    {% elif n == "…" %}
+    <span class="reticencias">…</span>
+    {% else %}
+    <a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ n }}"
+      >{{ n }}</a
+    >
+    {% endif %} {% endfor %} {% if page_obj.has_next %}
+    <a
+      href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.next_page_number }}"
+      >›</a
+    >
+    {% endif %}
+  </div>
+  {% endif %}
 </section>
 {% endblock %}
